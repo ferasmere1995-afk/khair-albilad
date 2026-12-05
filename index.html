@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خير البلاد | عمرة وحج</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{font-family:'Tajawal',sans-serif}
+body{background:#f7f5ef}
+.gold{background:linear-gradient(135deg,#b9975b,#e8d5a3,#b9975b)}
+.card{box-shadow:0 10px 30px rgba(0,0,0,.08)}
+input,select{outline:none}
+input:focus,select:focus{border-color:#b9975b!important}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="bg-[#0f1e2e] text-white sticky top-0 z-50">
+<div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full gold flex items-center justify-center text-2xl">🕋</div>
+<div><h1 class="font-black text-xl leading-none">خير البلاد</h1><p class="text-[11px] text-amber-300">KHAIR AL BILAD • عمرة - حج</p></div>
+</div>
+<div class="flex gap-2">
+<button onclick="showPage('home')" class="bg-white/10 px-3 py-2 rounded-full text-sm">🏠 الرئيسية</button>
+<button onclick="showPage('admin')" class="bg-amber-500 text-black px-3 py-2 rounded-full text-sm font-bold">🔐 لوحة التحكم</button>
+</div>
+</div>
+</header>
+
+<!-- HOME -->
+<div id="page-home">
+<!-- HERO -->
+<div class="relative h-[420px] bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1565019011521-b0575cbb57c8?w=1200')">
+<div class="absolute inset-0 bg-black/60"></div>
+<div class="relative max-w-6xl mx-auto px-4 h-full flex flex-col justify-center text-white">
+<span class="bg-amber-500 text-black w-fit px-3 py-1 rounded-full text-xs font-bold">✨ رحلات العمرة 2026 - 2027</span>
+<h2 class="text-4xl md:text-5xl font-black mt-4 leading-tight">رحلتك إلى بيت الله<br>تبدأ من هنا</h2>
+<p class="mt-3 text-white/80">فنادق قريبة من الحرم • تأشيرة • طيران • إرشاد كامل</p>
+<div class="flex gap-2 mt-6">
+<a href="#hotels" class="gold text-black px-6 py-3 rounded-full font-bold">احجز رحلتك الآن 🕋</a>
+<a href="https://wa.me/218915814791" class="bg-white text-black px-6 py-3 rounded-full font-bold">واتساب 📲</a>
+</div>
+</div>
+</div>
+
+<!-- STATS -->
+<div class="max-w-6xl mx-auto px-4 -mt-8 relative">
+<div class="bg-white rounded-2xl card grid grid-cols-3 text-center p-4">
+<div><p class="text-2xl font-black text-amber-600">+2500</p><p class="text-xs">معتمر سعيد</p></div>
+<div><p class="text-2xl font-black text-amber-600">+15</p><p class="text-xs">سنة خبرة</p></div>
+<div><p class="text-2xl font-black text-amber-600">4.9 ⭐</p><p class="text-xs">تقييم الزبائن</p></div>
+</div>
+</div>
+
+<!-- HOTELS -->
+<div id="hotels" class="max-w-6xl mx-auto px-4 py-10">
+<h3 class="text-2xl font-black">🏨 اختر فندقك</h3>
+<p class="text-gray-500 text-sm mb-5">اضغط على فندق لعرض الغرف والأسعار</p>
+<div id="hotelsList" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+<!-- DETAILS / BOOKING -->
+<div id="details" class="hidden mt-8 bg-white rounded-3xl card p-5">
+<h4 id="hotelName" class="text-xl font-black"></h4>
+<p id="hotelDesc" class="text-sm text-gray-500"></p>
+
+<div class="grid md:grid-cols-2 gap-4 mt-5">
+<div>
+<label class="text-sm font-bold">🛏️ نوع الغرفة</label>
+<select id="roomSel" onchange="calc()" class="w-full border rounded-xl p-3 mt-1"></select>
+
+<label class="text-sm font-bold block mt-4">👥 عدد الأشخاص</label>
+<select id="perSel" onchange="calc()" class="w-full border rounded-xl p-3 mt-1">
+<option value="1">1 شخص</option><option value="2" selected>2 شخص</option><option value="3">3 أشخاص</option><option value="4">4 أشخاص</option>
+</select>
+
+<div class="grid grid-cols-2 gap-3 mt-4">
+<div><label class="text-sm font-bold">🕋 ليالي مكة</label><input id="mekkaN" type="number" value="5" min="1" oninput="calc()" class="w-full border rounded-xl p-3 mt-1"></div>
+<div><label class="text-sm font-bold">🕌 ليالي المدينة</label><input id="medinaN" type="number" value="3" min="0" oninput="calc()" class="w-full border rounded-xl p-3 mt-1"></div>
+</div>
+
+<label class="text-sm font-bold block mt-4">📅 تاريخ السفر</label>
+<input id="travelDate" type="date" class="w-full border rounded-xl p-3 mt-1">
+</div>
+
+<div class="bg-[#0f1e2e] text-white rounded-2xl p-5">
+<h5 class="font-black">🧾 تفاصيل الحجز</h5>
+<div class="space-y-2 text-sm mt-4">
+<div class="flex justify-between"><span>سعر الليلة</span><b id="priceNight">0 د.ل</b></div>
+<div class="flex justify-between"><span>عدد الليالي</span><b id="totalNights">0</b></div>
+<div class="flex justify-between"><span>عدد الأشخاص</span><b id="totalPer">2</b></div>
+<div class="border-t border-white/20 pt-2 flex justify-between text-lg"><span>الإجمالي</span><b id="totalPrice" class="text-amber-400">0 د.ل</b></div>
+</div>
+<label class="text-sm font-bold block mt-4">💳 المبلغ المدفوع (مقدم)</label>
+<input id="advPay" type="number" value="500" min="0" oninput="calc()" class="w-full bg-white text-black rounded-xl p-3 mt-1" placeholder="مثال: 500">
+<div class="flex justify-between mt-3 text-sm"><span>المتبقي:</span><b id="remainPrice" class="text-amber-300">0 د.ل</b></div>
+
+<div class="grid grid-cols-2 gap-2 mt-5">
+<input id="custName" placeholder="👤 اسم الزبون" class="bg-white text-black rounded-xl p-3">
+<input id="custPhone" placeholder="📞 رقم الزبون" class="bg-white text-black rounded-xl p-3">
+</div>
+
+<button onclick="sendWhats()" class="w-full gold text-black py-3 rounded-xl font-black mt-4">✅ تأكيد الحجز + إرسال واتساب</button>
+<button onclick="askWhats()" class="w-full bg-white text-black py-3 rounded-xl font-bold mt-2">💬 استفسار واتساب</button>
+<p class="text-[11px] text-white/60 text-center mt-2">عند الضغط سيتم تسجيل الحجز في الموقع أولا، ثم فتح الواتساب</p>
+</div>
+</div>
+</div>
+
+<!-- MY BOOKINGS -->
+<div class="mt-8 bg-white rounded-3xl card p-5">
+<h4 class="font-black">📋 حجوزاتي</h4>
+<input id="searchCode" oninput="renderBookings()" placeholder="🔍 ابحث برقم الحجز أو الاسم..." class="w-full border rounded-xl p-3 mt-3">
+<div id="bookingsList" class="mt-4 space-y-3"></div>
+</div>
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="page-admin" class="hidden max-w-6xl mx-auto px-4 py-10">
+<div class="bg-white rounded-3xl card p-6 max-w-md mx-auto" id="loginBox">
+<h3 class="text-xl font-black text-center">🔐 دخول المدير</h3>
+<input id="adminPass" type="password" placeholder="كلمة السر" class="w-full border rounded-xl p-3 mt-4">
+<button onclick="loginAdmin()" class="w-full gold py-3 rounded-xl font-black mt-3">دخول</button>
+<p class="text-center text-xs text-gray-400 mt-2">كلمة السر الافتراضية: 1234</p>
+</div>
+
+<div id="adminBox" class="hidden">
+<div class="grid grid-cols-3 gap-3">
+<div class="bg-white card rounded-2xl p-4 text-center"><p class="text-2xl font-black" id="statCount">0</p><p class="text-xs">إجمالي الحجوزات</p></div>
+<div class="bg-white card rounded-2xl p-4 text-center"><p class="text-2xl font-black text-green-600" id="statPaid">0 د.ل</p><p class="text-xs">إجمالي المدفوع</p></div>
+<div class="bg-white card rounded-2xl p-4 text-center"><p class="text-2xl font-black text-red-500" id="statRemain">0 د.ل</p><p class="text-xs">إجمالي المتبقي</p></div>
+</div>
+<div class="bg-white card rounded-2xl p-5 mt-4">
+<div class="flex justify-between items-center"><h4 class="font-black">كل الحجوزات</h4><button onclick="exportBookings()" class="bg-green-600 text-white px-3 py-2 rounded-full text-xs">📥 تصدير</button></div>
+<div id="adminBookings" class="mt-4 space-y-3"></div>
+</div>
+</div>
+</div>
+
+<footer class="bg-[#0f1e2e] text-white text-center py-6 mt-10 text-sm">خير البلاد - KHAIR AL BILAD 🕋 | 📞 0915814791 | طرابلس - ليبيا</footer>
+
+<script>
+let hotels=[
+{id:1,name:'برج الساعة - فيرمونت',desc:'أمام الحرم مباشرة - 5 نجوم - إطلالة على الكعبة',img:'https://images.unsplash.com/photo-1565019011521-b0575cbb57c8?w=800',rooms:[{n:'ثنائية',p:280},{n:'ثلاثية',p:210},{n:'رباعية',p:170}]},
+{id:2,name:'فندق أبراج البيت',desc:'مكة - 100 متر من الحرم - فطور مجاني',img:'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800',rooms:[{n:'ثنائية',p:180},{n:'ثلاثية',p:140},{n:'رباعية',p:115}]},
+{id:3,name:'فندق المدينة - أوبروي',desc:'المدينة المنورة - 150 متر من المسجد النبوي',img:'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800',rooms:[{n:'ثنائية',p:160},{n:'ثلاثية',p:125},{n:'رباعية',p:100}]},
+{id:4,name:'فندق دار الإيمان',desc:'مكة - اقتصادي ونظيف - قريب من الحرم',img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800',rooms:[{n:'ثنائية',p:120},{n:'ثلاثية',p:95},{n:'رباعية',p:80}]},
+];
+let selected=hotels[0];
+let bookings=JSON.parse(localStorage.getItem('kb_v9_b')||'[]');
+
+function showPage(p){
+document.getElementById('page-home').classList.toggle('hidden',p!=='home');
+document.getElementById('page-admin').classList.toggle('hidden',p!=='admin');
+}
+function renderHotels(){
+document.getElementById('hotelsList').innerHTML=hotels.map(h=>`
+<div onclick="selectHotel(${h.id})" class="bg-white rounded-3xl overflow-hidden card cursor-pointer ${selected.id===h.id?'ring-4 ring-amber-500':''}">
+<img src="${h.img}" class="h-44 w-full object-cover">
+<div class="p-4"><h4 class="font-black">${h.name}</h4><p class="text-xs text-gray-500">${h.desc}</p><p class="text-amber-600 font-black mt-2">ابتداء من ${Math.min(...h.rooms.map(r=>r.p))} د.ل / ليلة</p></div>
+</div>`).join('');
+}
+function selectHotel(id){
+selected=hotels.find(h=>h.id===id);
+document.getElementById('details').classList.remove('hidden');
+document.getElementById('hotelName').innerText=selected.name;
+document.getElementById('hotelDesc').innerText=selected.desc;
+document.getElementById('roomSel').innerHTML=selected.rooms.map((r,i)=>`<option value="${i}">${r.n} - ${r.p} د.ل / ليلة</option>`).join('');
+calc();
+document.getElementById('details').scrollIntoView({behavior:'smooth'});
+renderHotels();
+}
+function getDetails(){
+let room=selected.rooms[document.getElementById('roomSel').value||0];
+let per=+document.getElementById('perSel').value;
+let mekka=+document.getElementById('mekkaN').value||0;
+let medina=+document.getElementById('medinaN').value||0;
+let total=(mekka+medina)*room.p*per;
+let adv=+document.getElementById('advPay').value||0;
+return {h:selected,roomName:room.n,roomPrice:room.p,per,mekka,medina,total,adv,remain:Math.max(0,total-adv)};
+}
+function calc(){
+let d=getDetails();
+document.getElementById('priceNight').innerText=d.roomPrice+' د.ل';
+document.getElementById('totalNights').innerText=d.mekka+d.medina;
+document.getElementById('totalPer').innerText=d.per;
+document.getElementById('totalPrice').innerText=d.total+' د.ل';
+document.getElementById('remainPrice').innerText=d.remain+' د.ل';
+}
+// ✅ الحل الجديد: يسجل أولا ثم يرسل واتساب
+function buildText(code){
+let d=getDetails();
+let name=document.getElementById('custName').value||'---';
+let phone=document.getElementById('custPhone').value||'---';
+return `🕋 *خير البلاد - طلب حجز جديد*
+🔖 *رقم الحجز:* ${code}
+👤 *الاسم:* ${name}
+📞 *الرقم:* ${phone}
+🏨 *الفندق:* ${d.h.name}
+🛏️ *الغرفة:* ${d.roomName} | 👥 ${d.per} شخص
+📅 *الليالي:* ${d.mekka} مكة + ${d.medina} مدينة
+💰 *الإجمالي:* ${d.total} د.ل
+💳 *المبلغ المدفوع:* ${d.adv} د.ل
+💰 *المتبقي:* ${d.remain} د.ل`;
+}
+function saveBooking(code){
+let d=getDetails();
+let name=document.getElementById('custName').value.trim();
+let phone=document.getElementById('custPhone').value.trim();
+if(!name) { alert('اكتب اسم الزبون أولا'); return null; }
+if(!phone) { alert('اكتب رقم الزبون أولا'); return null; }
+let c=code||('KB-'+Math.floor(1000+Math.random()*9000));
+if(bookings.find(b=>b.code===c)) return c;
+bookings.unshift({code:c,name,phone,hotel:d.h.name,room:d.roomName,per:d.per,mekka:d.mekka,medina:d.medina,total:d.total,paid:d.adv,remain:d.remain,status:'قيد المراجعة',date:new Date().toLocaleDateString('ar-LY')});
+localStorage.setItem('kb_v9_b',JSON.stringify(bookings));
+renderBookings();
+return c;
+}
+function sendWhats(){
+let phone=document.getElementById('custPhone').value.replace(/^0/,'218');
+if(!phone||phone.length<9) return alert('اكتب رقم الزبون أولا');
+// 1 - تسجيل في الموقع أولا
+let code=saveBooking();
+if(!code) return;
+// 2 - تحويل واتساب بالاسم والرقم ورقم الحجز والمدفوع
+window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(buildText(code)));
+alert('تم تسجيل الحجز ✅ رقم حجزك: '+code);
+}
+function askWhats(){
+let code=saveBooking();
+if(!code) return;
+window.open('https://wa.me/218915814791?text='+encodeURIComponent(buildText(code)));
+alert('تم تسجيل الحجز ✅ رقم حجزك: '+code);
+}
+function renderBookings(){
+let q=(document.getElementById('searchCode').value||'').toLowerCase();
+let list=bookings.filter(b=>(b.code+b.name+b.phone).toLowerCase().includes(q));
+document.getElementById('bookingsList').innerHTML=list.length?list.map(b=>`
+<div class="border rounded-2xl p-4 flex justify-between">
+<div><b>${b.code} - ${b.name}</b><p class="text-xs text-gray-500">${b.hotel} | ${b.room} | ${b.phone}</p><p class="text-xs">الإجمالي: ${b.total} | المدفوع: ${b.paid} | المتبقي: ${b.remain}</p></div>
+<span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs h-fit">${b.status}</span>
+</div>`).join(''):'<p class="text-center text-gray-400 text-sm">لا توجد حجوزات بعد</p>';
+// Admin
+document.getElementById('adminBookings').innerHTML=bookings.map((b,i)=>`
+<div class="border rounded-2xl p-4 flex justify-between">
+<div><b>${b.code} - ${b.name} - ${b.phone}</b><p class="text-xs">${b.hotel} | الإجمالي ${b.total} | المدفوع ${b.paid} | المتبقي ${b.remain} | ${b.date}</p></div>
+<div class="flex gap-1"><button onclick="changeStatus(${i},'تم التأكيد ✅')" class="bg-green-100 px-2 py-1 rounded text-xs">تأكيد</button><button onclick="delBooking(${i})" class="bg-red-100 px-2 py-1 rounded text-xs">حذف</button></div>
+</div>`).join('');
+document.getElementById('statCount').innerText=bookings.length;
+document.getElementById('statPaid').innerText=bookings.reduce((s,b)=>s+ +b.paid,0)+' د.ل';
+document.getElementById('statRemain').innerText=bookings.reduce((s,b)=>s+ +b.remain,0)+' د.ل';
+}
+function changeStatus(i,s){ bookings[i].status=s; localStorage.setItem('kb_v9_b',JSON.stringify(bookings)); renderBookings(); }
+function delBooking(i){ if(confirm('حذف الحجز؟')){ bookings.splice(i,1); localStorage.setItem('kb_v9_b',JSON.stringify(bookings)); renderBookings(); } }
+function exportBookings(){ let t=bookings.map(b=>`${b.code} | ${b.name} | ${b.phone} | ${b.hotel} | ${b.total} | ${b.paid} | ${b.remain}`).join('\n'); let a=document.createElement('a'); a.href='data:text/plain;charset=utf-8,'+encodeURIComponent(t); a.download='hajozat.txt'; a.click(); }
+function loginAdmin(){
+if(document.getElementById('adminPass').value==='1234'){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); renderBookings(); } else alert('كلمة السر غلط');
+}
+renderHotels(); selectHotel(1); renderBookings();
+</script>
+</body>
+  </html>
